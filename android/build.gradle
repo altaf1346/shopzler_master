@@ -1,0 +1,34 @@
+groovy
+buildscript {
+    ext.kotlin_version = '1.9.20'
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        // Let's use 8.1.2 for consistency
+        classpath 'com.android.tools.build:gradle:8.1.2'
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+        // Update this too
+        classpath 'com.google.gms:google-services:4.4.1'
+    }
+}
+// ... rest of file is okay
+
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.buildDir = '../build'
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"
+
+}
+
+tasks.register("clean", Delete) {
+    delete rootProject.layout.buildDirectory
+}
